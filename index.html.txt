@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приглашение на свидание ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      backdrop-filter: blur(5px);
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+    h1 {
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      min-height: 50px;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    #yesBtn {
+      background-color: #ff4b72;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 75, 114, 0.4);
+    }
+    #yesBtn:hover {
+      transform: scale(1.08);
+      background-color: #e03e61;
+    }
+    #noBtn {
+      background-color: #e0e0e0;
+      color: #555;
+      position: absolute;
+      right: 20px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="emoji" id="emoji">☕✨</div>
+    <h1 id="title">Пойдем пить кофе?</h1>
+    <p id="text">У меня есть отличное предложение провести этот вечер вместе! Ты как?</p>
+    
+    <div class="btn-container">
+      <button id="yesBtn" onclick="acceptInvitation()">Да!</button>
+      <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Нет</button>
+    </div>
+  </div>
+
+  <script>
+    function moveNoButton() {
+      const noBtn = document.getElementById('noBtn');
+      // Ограничиваем область бегства внутри окна
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+      
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${Math.max(20, x)}px`;
+      noBtn.style.top = `${Math.max(20, y)}px`;
+    }
+
+    function acceptInvitation() {
+      document.getElementById('emoji').innerHTML = '🎉❤️';
+      document.getElementById('title').innerHTML = 'Ура! Договорились!';
+      document.getElementById('text').innerHTML = 'Я напишу тебе в личку, чтобы обсудить время и место!';
+      document.querySelector('.btn-container').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
