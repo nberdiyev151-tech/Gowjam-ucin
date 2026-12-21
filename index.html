@@ -975,7 +975,7 @@ input[type=time]:focus {
         <!-- Time Picker -->
         <div class="form-field">
           <label class="field-lbl" for="timeInput">⏰ Во сколько тебе удобно?</label>
-          <input type="time" id="timeInput" value="19:00" aria-label="Время" />
+          <input type="time" id="timeInput" value="18:00" aria-label="Время" />
         </div>
 
         <!-- Cuisines Multi-Select -->
@@ -983,7 +983,7 @@ input[type=time]:focus {
           <label class="field-lbl">🍽️ Какую кухню ты хочешь? (выбери одну или несколько)</label>
           <div class="cuisine-grid">
             <div class="cuisine-item">
-              <input type="checkbox" id="c_it" value="Итальянская" checked />
+              <input type="checkbox" id="c_it" value="Итальянская" />
               <label for="c_it">
                 <span class="cuisine-emoji">🍕</span>
                 <span>Итальянская</span>
@@ -997,7 +997,7 @@ input[type=time]:focus {
               </label>
             </div>
             <div class="cuisine-item">
-              <input type="checkbox" id="c_jp" value="Японская / Суши" checked />
+              <input type="checkbox" id="c_jp" value="Японская / Суши" />
               <label for="c_jp">
                 <span class="cuisine-emoji">🍣</span>
                 <span>Японская</span>
@@ -1082,7 +1082,7 @@ input[type=time]:focus {
           <span class="ci">🍕</span>
           <div>
             <span class="cl">Выбранная кухня</span>
-            <span class="cv" id="cCuisines">Итальянская, Японская</span>
+            <span class="cv" id="cCuisines">—</span>
           </div>
         </div>
         <div class="conf-row">
@@ -1420,7 +1420,7 @@ function setupEvents(){
   if(btnConfirmDetails){
     btnConfirmDetails.onclick = () => {
       const dDisplay = '23.12.2026 (среда)';
-      const tVal = (document.getElementById('timeInput') && document.getElementById('timeInput').value) || '19:00';
+      const tVal = (document.getElementById('timeInput') && document.getElementById('timeInput').value) || '18:00';
       const fmtName = 'Ужин в ресторане';
 
       // Check selected cuisines
