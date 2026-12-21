@@ -809,9 +809,8 @@ input[type=time]:focus {
 <div id="progressDots" aria-hidden="true"></div>
 
 <!-- Background Audio Element -->
-<audio id="bgMusic" loop preload="auto">
-  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-924.mp3" type="audio/mpeg" />
-  <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_c89d20c576.mp3" type="audio/mpeg" />
+<audio id="bgMusic" loop preload="auto" autoplay>
+  <source src="украсть тебя.m4a" type="audio/mp4" />
 </audio>
 
 <!-- Screens Container -->
@@ -907,15 +906,15 @@ input[type=time]:focus {
       <div class="card">
         <div class="card-stripe"></div>
         <h2 class="section-title serif" style="margin-bottom: 2px;">Ура! Детали нашего вечера ✨</h2>
-        <p class="cover-sub" style="margin-bottom: 14px; font-size: 0.86rem;">Я уже запланировал дату и формат — осталось выбрать кухню, которая тебе по душе 🍽️</p>
+        <p class="cover-sub" style="margin-bottom: 14px; font-size: 0.86rem;">Я уже запланировал дату и формат — выбери удобное время и кухню, которая тебе по душе 🍽️</p>
 
-        <!-- Fixed Date, Time & Format (Info Only) -->
-        <div class="conf-summary" style="margin-bottom: 14px; padding: 10px 14px; background: rgba(253, 240, 242, 0.55);">
+        <!-- Fixed Date & Format (Info Only) -->
+        <div class="conf-summary" style="margin-bottom: 13px; padding: 10px 14px; background: rgba(253, 240, 242, 0.55);">
           <div class="conf-row">
             <span class="ci">📅</span>
             <div>
-              <span class="cl">Дата и время</span>
-              <span class="cv">23.12.2026 (среда), 19:00</span>
+              <span class="cl">Дата</span>
+              <span class="cv">23.12.2026 (среда)</span>
             </div>
           </div>
           <div class="conf-row">
@@ -925,6 +924,12 @@ input[type=time]:focus {
               <span class="cv">Ужин в ресторане</span>
             </div>
           </div>
+        </div>
+
+        <!-- Time Picker -->
+        <div class="form-field">
+          <label class="field-lbl" for="timeInput">⏰ Во сколько тебе удобно?</label>
+          <input type="time" id="timeInput" value="19:00" aria-label="Время" />
         </div>
 
         <!-- Cuisines Multi-Select -->
@@ -1172,22 +1177,50 @@ const bgMusic = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
 const musicText = document.getElementById('musicText');
 
+let unlockMusicBound = false;
+function bindFirstGestureMusic(){
+  if(unlockMusicBound) return;
+  unlockMusicBound = true;
+  const unlock = () => {
+    if(!isMusicPlaying) startBackgroundMusic();
+  };
+  document.addEventListener('pointerdown', unlock, { once: true });
+  document.addEventListener('touchstart', unlock, { once: true, passive: true });
+  document.addEventListener('keydown', unlock, { once: true });
+}
+
 function startBackgroundMusic(){
   if(isMusicPlaying) return;
-  isMusicPlaying = true;
-  musicBtn.classList.add('playing');
-  musicText.textContent = 'Музыка вкл.';
 
   if(bgMusic){
     bgMusic.volume = 0.45;
     const playPromise = bgMusic.play();
     if(playPromise !== undefined){
-      playPromise.catch(() => {
-        // Fallback: Web Audio API gentle romantic melody
-        startWebAudioAmbient();
+      playPromise.then(() => {
+        isMusicPlaying = true;
+        musicBtn.classList.add('playing');
+        musicText.textContent = 'Музыка вкл.';
+      }).catch((err) => {
+        if(err && err.name === 'NotAllowedError'){
+          // Autoplay blocked by browser until first user interaction
+          bindFirstGestureMusic();
+        } else {
+          // Fallback: Web Audio API gentle romantic melody
+          isMusicPlaying = true;
+          musicBtn.classList.add('playing');
+          musicText.textContent = 'Музыка вкл.';
+          startWebAudioAmbient();
+        }
       });
+    } else {
+      isMusicPlaying = true;
+      musicBtn.classList.add('playing');
+      musicText.textContent = 'Музыка вкл.';
     }
   } else {
+    isMusicPlaying = true;
+    musicBtn.classList.add('playing');
+    musicText.textContent = 'Музыка вкл.';
     startWebAudioAmbient();
   }
 }
@@ -1337,7 +1370,7 @@ function setupEvents(){
   if(btnConfirmDetails){
     btnConfirmDetails.onclick = () => {
       const dDisplay = '23.12.2026 (среда)';
-      const tVal = '19:00';
+      const tVal = (document.getElementById('timeInput') && document.getElementById('timeInput').value) || '19:00';
       const fmtName = 'Ужин в ресторане';
 
       // Check selected cuisines
@@ -1561,10 +1594,14 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 /* Initialize */
-if(document.readyState === 'loading'){
-  document.addEventListener('DOMContentLoaded', setupEvents);
-} else {
+function initApp(){
   setupEvents();
+  startBackgroundMusic();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
 }
 </script>
 </body>
