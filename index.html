@@ -28,7 +28,7 @@
   --text-mid:   #6e495a;
   --text-soft:  #a67c8e;
   --white:      #ffffff;
-  --card-bg:    rgba(255, 255, 255, 0.86);
+  --card-bg:    rgba(255, 255, 255, 0.52);
   --r-sm:       14px;
   --r-md:       22px;
   --r-lg:       30px;
@@ -93,7 +93,7 @@ body {
   object-position: center;
   opacity: 0;
   transition: opacity 0.9s var(--ease);
-  filter: blur(1.5px) saturate(1.05);
+  filter: saturate(1.06);
   pointer-events: none;
 }
 .bg-photo.active {
@@ -108,8 +108,8 @@ body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 65% at 10% 12%, rgba(247, 166, 181, 0.22) 0%, transparent 60%),
-    linear-gradient(175deg, rgba(255, 250, 246, 0.72) 0%, rgba(255, 243, 246, 0.66) 50%, rgba(255, 250, 245, 0.76) 100%);
+    radial-gradient(ellipse 80% 65% at 10% 12%, rgba(247, 166, 181, 0.14) 0%, transparent 60%),
+    linear-gradient(175deg, rgba(255, 250, 246, 0.34) 0%, rgba(255, 243, 246, 0.30) 50%, rgba(255, 250, 245, 0.40) 100%);
 }
 
 .petal {
@@ -288,8 +288,8 @@ body {
 .card {
   width: 100%;
   background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   border-radius: var(--r-lg);
   border: 1px solid rgba(232, 100, 122, 0.18);
   box-shadow: var(--shadow-md);
@@ -486,8 +486,10 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(232, 100, 122, 0.14);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border: 1px solid rgba(232, 100, 122, 0.16);
   border-radius: var(--r-sm);
   padding: 11px 13px;
   box-shadow: 0 2px 8px rgba(192, 72, 94, 0.05);
@@ -942,7 +944,7 @@ input[type=time]:focus {
         <p class="cover-sub" style="margin-bottom: 14px; font-size: 0.86rem;">Я уже запланировал дату и формат — выбери удобное время и кухню, которая тебе по душе 🍽️</p>
 
         <!-- Fixed Date & Format (Info Only) -->
-        <div class="conf-summary" style="margin-bottom: 13px; padding: 10px 14px; background: rgba(253, 240, 242, 0.55);">
+        <div class="conf-summary" style="margin-bottom: 13px; padding: 10px 14px; background: rgba(253, 240, 242, 0.42);">
           <div class="conf-row">
             <span class="ci">📅</span>
             <div>
