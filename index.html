@@ -798,12 +798,8 @@ input[type=time]:focus {
 <div id="globalBg" aria-hidden="true"></div>
 <div id="confettiArea" aria-hidden="true"></div>
 
-<!-- Top Back & Music Buttons -->
+<!-- Top Back Button -->
 <button id="backBtn" aria-label="Назад" title="Назад">&#8592;</button>
-<button id="musicBtn" aria-label="Музыка">
-  <span class="music-icon">🎵</span>
-  <span id="musicText">Музыка</span>
-</button>
 
 <!-- Bottom Progress Dots -->
 <div id="progressDots" aria-hidden="true"></div>
@@ -1174,19 +1170,28 @@ if(backBtn){
 let audioCtx = null;
 let isMusicPlaying = false;
 const bgMusic = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-const musicText = document.getElementById('musicText');
 
 let unlockMusicBound = false;
+function unlockMusicOnGesture(){
+  if(!isMusicPlaying) startBackgroundMusic();
+}
+
 function bindFirstGestureMusic(){
   if(unlockMusicBound) return;
   unlockMusicBound = true;
-  const unlock = () => {
-    if(!isMusicPlaying) startBackgroundMusic();
-  };
-  document.addEventListener('pointerdown', unlock, { once: true });
-  document.addEventListener('touchstart', unlock, { once: true, passive: true });
-  document.addEventListener('keydown', unlock, { once: true });
+  document.addEventListener('click', unlockMusicOnGesture);
+  document.addEventListener('touchend', unlockMusicOnGesture, { passive: true });
+  document.addEventListener('pointerdown', unlockMusicOnGesture);
+  document.addEventListener('keydown', unlockMusicOnGesture);
+}
+
+function unbindFirstGestureMusic(){
+  if(!unlockMusicBound) return;
+  unlockMusicBound = false;
+  document.removeEventListener('click', unlockMusicOnGesture);
+  document.removeEventListener('touchend', unlockMusicOnGesture);
+  document.removeEventListener('pointerdown', unlockMusicOnGesture);
+  document.removeEventListener('keydown', unlockMusicOnGesture);
 }
 
 function startBackgroundMusic(){
@@ -1198,8 +1203,7 @@ function startBackgroundMusic(){
     if(playPromise !== undefined){
       playPromise.then(() => {
         isMusicPlaying = true;
-        musicBtn.classList.add('playing');
-        musicText.textContent = 'Музыка вкл.';
+        unbindFirstGestureMusic();
       }).catch((err) => {
         if(err && err.name === 'NotAllowedError'){
           // Autoplay blocked by browser until first user interaction
@@ -1207,35 +1211,20 @@ function startBackgroundMusic(){
         } else {
           // Fallback: Web Audio API gentle romantic melody
           isMusicPlaying = true;
-          musicBtn.classList.add('playing');
-          musicText.textContent = 'Музыка вкл.';
+          unbindFirstGestureMusic();
           startWebAudioAmbient();
         }
       });
     } else {
       isMusicPlaying = true;
-      musicBtn.classList.add('playing');
-      musicText.textContent = 'Музыка вкл.';
+      unbindFirstGestureMusic();
     }
   } else {
     isMusicPlaying = true;
-    musicBtn.classList.add('playing');
-    musicText.textContent = 'Музыка вкл.';
+    unbindFirstGestureMusic();
     startWebAudioAmbient();
   }
 }
-
-function toggleMusic(){
-  if(isMusicPlaying){
-    if(bgMusic) bgMusic.pause();
-    isMusicPlaying = false;
-    musicBtn.classList.remove('playing');
-    musicText.textContent = 'Музыка';
-  } else {
-    startBackgroundMusic();
-  }
-}
-if(musicBtn) musicBtn.addEventListener('click', toggleMusic);
 
 /* Fallback gentle romantic Rhodes chords via Web Audio API */
 function startWebAudioAmbient(){
